@@ -21,7 +21,7 @@ Resumen de decisiones cerradas (2026-12-27):
 | Fase | Qué | Cierre |
 |---|---|---|
 | 0 | estructura, build, test trivial | `dotnet build` y `dotnet test` verdes |
-| 1 | mover `ReportDefinition` y `ReportCatalog` a Core | los 120 tests unitarios del gestor pasan sin cambios |
+| 1 | mover `ReportDefinition` y `ReportCatalog` a Core — **hecho** | los 120 tests unitarios del gestor pasan sin cambios |
 | 2 | `Engine` + `IReportSource` | `test-report-builder` 92 y `test-reports` 29 verdes |
 | 3 | `Export`: CSV/PDF/HTML/JSON, PDF idéntico al gestor | PDF y CSV equivalentes |
 | 4 | `AspNetCore` + migración del gestor | suite del gestor en 86/0 |
