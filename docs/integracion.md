@@ -3,11 +3,14 @@
 ## 1. Referenciar los paquetes
 
 ```xml
-<PackageReference Include="PolarDev.Reports.Core" Version="0.1.0" />
-<PackageReference Include="PolarDev.Reports.Engine" Version="0.1.0" />
-<PackageReference Include="PolarDev.Reports.Export" Version="0.1.0" />   <!-- CSV, PDF, HTML, XLSX, JSON -->
-<PackageReference Include="PolarDev.Reports.AspNetCore" Version="0.1.0" /> <!-- solo si usás ASP.NET Core -->
+<!-- Consola, worker o biblioteca: un solo paquete paraguas -->
+<PackageReference Include="PolarDev.Reports" Version="0.1.0" />
+
+<!-- O en una app ASP.NET Core: trae Core + Engine + Export + endpoints -->
+<PackageReference Include="PolarDev.Reports.AspNetCore" Version="0.1.0" />
 ```
+
+Las piezas sueltas (`Core`, `Engine`, `Export`) siguen disponibles si querés referenciar solo una.
 
 `Core` y `Engine` no dependen de EF Core ni de ASP.NET. `Export` es el único que trae PDFsharp y ClosedXML;
 un host que solo quiera JSON/CSV puede no referenciarlo (o referenciar solo `Core` + `Engine` si no va a
