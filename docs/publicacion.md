@@ -1,6 +1,6 @@
 # Publicar PolarReports en nuget.org
 
-Los `PackageId` fueron verificados libres en nuget.org y publicados por Trusted Publishing (tag `v0.1.0`, workflow run 52229594982): `PolarDev.Reports` (paraguas), `PolarDev.Reports.Core`, `.Engine`, `.Export` y `.AspNetCore`. La versión actual es `0.1.0`. Para que el paraguas entre en la política, el glob debe ser `PolarDev.Reports*` (con asterisco directo, sin punto obligatorio `.*`). El índice de búsqueda de nuget.org puede tardar minutos en reflejarlos.
+Los `PackageId` fueron verificados libres en nuget.org y publicados por Trusted Publishing (tag `v0.1.0`, runs 52229594982 y 52231459289): `PolarDev.Reports` (paraguas), `PolarDev.Reports.Core`, `.Engine`, `.Export` y `.AspNetCore`. La versión actual es `0.1.0`. Para que el paraguas entre en la política, el glob debe ser `PolarDev.Reports*` (con asterisco directo, sin punto obligatorio `.*`). El índice de búsqueda de nuget.org puede tardar minutos en reflejarlos.
 
 ## Camino recomendado: Trusted Publishing (GitHub Actions)
 
