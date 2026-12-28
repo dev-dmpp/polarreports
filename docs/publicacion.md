@@ -3,6 +3,28 @@
 Los cuatro `PackageId` fueron verificados libres en nuget.org: `PolarDev.Reports.Core`, `.Engine`, `.Export` y
 `.AspNetCore`. La versión actual es `0.1.0`.
 
+## Camino recomendado: Trusted Publishing (GitHub Actions)
+
+El repositorio ya tiene `.github/workflows/publish.yml`. En <https://www.nuget.org/account/trustedpublishing>
+crear una política con estos datos:
+
+| Campo | Valor |
+|---|---|
+| Repository Owner | `dev-dmpp` |
+| Repository | `polarreports` |
+| Workflow File | `publish.yml` (sin `.github/workflows/`) |
+| Environment | vacío |
+
+La política se guarda con el `PackageId`/glob que corresponda a tus paquetes (`PolarDev.Reports.*` si lo pide).
+Después se publica con un tag `v0.1.0` (o **Actions → publish-nuget → Run workflow**). El workflow pide una API
+key temporal de 1 hora y sube `Core`, `Engine`, `Export` y `AspNetCore` en orden.
+
+## Camino manual: API key desde la terminal
+
+Trusted Publishing funciona para GitHub Actions; para publicar a mano desde esta máquina se usa una API key.
+La página de Trusted Publishing la oculta: entrar directo a
+<https://www.nuget.org/account/apikeys?forceApiKeys=true>.
+
 ## 1. Cuenta y API key (una sola vez)
 
 1. Crear cuenta en <https://www.nuget.org/users/account/LogOn> y verificar el email.

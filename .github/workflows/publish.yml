@@ -1,0 +1,40 @@
+name: publish-nuget
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write   # token OIDC para Trusted Publishing de nuget.org
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Empaquetar
+        run: dotnet pack PolarReports.slnx -c Release -o artifacts
+
+      - name: Iniciar sesión en nuget.org (OIDC -> API key temporal)
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: DPolarDev
+
+      - name: Subir paquetes en orden
+        run: |
+          set -euo pipefail
+          for p in Core Engine Export AspNetCore; do
+            for f in artifacts/PolarDev.Reports.$p.*.nupkg; do
+              echo "Subiendo $f"
+              dotnet nuget push "$f" --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json
+            done
+          done
