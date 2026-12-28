@@ -32,10 +32,10 @@ jobs:
       - name: Subir paquetes en orden
         run: |
           set -euo pipefail
-          for f in artifacts/PolarDev.Reports.0.1.0.nupkg; do
+          for f in artifacts/PolarDev.Reports.[0-9]*.nupkg; do
             if [ -f "$f" ]; then
               echo "Subiendo $f"
-              dotnet nuget push "$f" --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate || true
+              dotnet nuget push "$f" --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
             fi
           done
           for p in Core Engine Export AspNetCore; do
