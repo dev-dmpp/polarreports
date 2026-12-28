@@ -30,6 +30,11 @@ La persistencia **no** es un paquete: el host implementa `IReportStore` contra s
 
 **Fase 6**: sample de consola (`samples/PolarReports.Sample`) y guía de integración (`docs/integracion.md`); XLSX con ClosedXML 0.105.1; XML queda para después. PDFsharp se usa **6.2.4, licencia MIT**, solo en el paquete `Export`.
 
+## Publicación
+
+Los paquetes todavía **no** están publicados en nuget.org. Pasos y API key en
+[`docs/publicacion.md`](docs/publicacion.md).
+
 ## Comandos
 
 ```bash
