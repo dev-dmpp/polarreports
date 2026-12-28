@@ -1,5 +1,6 @@
 using System.Text;
 using System.Text.Json;
+using ClosedXML.Excel;
 using PolarDev.Reports.Export;
 
 namespace PolarDev.Reports.Core.Tests;
@@ -64,6 +65,24 @@ public sealed class ExportTests
         Assert.Equal("pdf", file.FileExtension);
         Assert.StartsWith("%PDF-", Encoding.ASCII.GetString(file.Content, 0, 5));
         Assert.True(file.Content.Length > 1000);
+    }
+
+    [Fact]
+    public void Xlsx_renderer_keeps_values_and_rule_color()
+    {
+        var file = ReportExport.Render(Doc(), "xlsx");
+        Assert.Equal("xlsx", file.FileExtension);
+        using var stream = new MemoryStream(file.Content);
+        using var workbook = new XLWorkbook(stream);
+        var hoja = workbook.Worksheet(1);
+        Assert.Equal("Documentos por tipo", hoja.Cell(1, 1).GetString());
+        Assert.Equal("Tipo", hoja.Cell(3, 1).GetString());
+        Assert.Equal("Oficio", hoja.Cell(4, 1).GetString());
+        Assert.Equal(3, hoja.Cell(4, 2).GetValue<int>());
+        Assert.Equal("Resolución <urgente>", hoja.Cell(5, 1).GetString());
+        // La regla «mayor que 2 -> danger» se aplica como color de fuente.
+        Assert.True(hoja.Cell(4, 2).Style.Font.Bold);
+        Assert.Equal(ClosedXML.Excel.XLColor.FromArgb(178, 34, 34), hoja.Cell(4, 2).Style.Font.FontColor);
     }
 
     [Fact]

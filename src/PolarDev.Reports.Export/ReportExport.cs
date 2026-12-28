@@ -15,6 +15,7 @@ public static class ReportExport
             new PdfReportRenderer(),
             new HtmlReportRenderer(),
             new JsonReportRenderer(),
+            new XlsxReportRenderer(),
         }.ToDictionary(r => r.Format, StringComparer.OrdinalIgnoreCase);
 
     public static IReadOnlyList<IReadOnlyList<object?>> Format(IReadOnlyList<string> columns,

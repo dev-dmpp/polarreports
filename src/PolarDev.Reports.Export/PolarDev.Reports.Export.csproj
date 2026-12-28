@@ -12,6 +12,12 @@
     <ProjectReference Include="..\PolarDev.Reports.Core\PolarDev.Reports.Core.csproj" />
     <!-- Fijado a 6.2.4: MIT. Desde 6.5.0 PDFsharp pasó a AGPL-3.0-only. -->
     <PackageReference Include="PDFsharp" Version="6.2.4" />
+    <!-- XLSX: ClosedXML 0.105.1 es MIT; arrastra SixLabors.Fonts 2.x (Six Labors Split License:
+         Apache-2.0 cuando se consume en software open source o como dependencia transitiva). Ver docs/licencias.md. -->
+    <PackageReference Include="ClosedXML" Version="0.105.1" />
+    <!-- PDFsharp 6.2.4 pide System.Security.Cryptography.Pkcs 8.0.1 (con aviso NU1903); se fija la 10.0.13
+         que ya usa el gestor. -->
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.13" />
     <None Include="README.md" Pack="true" PackagePath="\" />
   </ItemGroup>
 
