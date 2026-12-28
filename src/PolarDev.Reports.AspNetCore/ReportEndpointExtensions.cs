@@ -29,7 +29,7 @@ public static class ReportEndpointExtensions
         ReportRunner Runner(HttpContext ctx) => ctx.RequestServices.GetRequiredService<ReportRunner>();
 
         Apply(options.AuthorizeRead, routes.MapGet("/api/reports/catalog",
-            () => Results.Ok(ReportCatalog.ForClient(options.Catalog))));
+            () => Results.Ok(ReportCatalog.ForClient(options.Catalog ?? []))));
         Apply(options.AuthorizeRead, routes.MapGet("/api/reports/variables",
             () => Results.Ok(ReportVariables.All.Select(v => new
             {
@@ -39,15 +39,13 @@ public static class ReportEndpointExtensions
                 description = v.Description,
             }))));
         Apply(options.AuthorizeRead, routes.MapGet("/api/reports/option-sources",
-            () => Results.Ok(ReportCatalog.OptionSourcesForClient())));
+            () => Results.Ok(ReportCatalog.OptionSourcesForClient(options.OptionSources ?? []))));
         Apply(options.AuthorizeRead, routes.MapGet("/api/reports/choices",
-            () => Results.Ok(ReportCatalog.ChoicesForClient())));
+            () => Results.Ok(ReportCatalog.ChoicesForClient(options.OptionSources))));
         Apply(options.AuthorizeRead, routes.MapGet("/api/reports/options/{source}",
             async (string source, HttpContext ctx, CancellationToken ct) =>
             {
                 var valores = options.OptionValues is null ? null : await options.OptionValues(ctx, source, ct);
-                if (valores is null && source.Equals("statuses", StringComparison.OrdinalIgnoreCase))
-                    valores = ReportCatalog.StatusOptions;
                 return valores is null
                     ? Results.BadRequest(new { errors = new[] { $"El origen de lista «{source}» no existe." } })
                     : Results.Ok(new { source, options = valores });
@@ -62,6 +60,13 @@ public static class ReportEndpointExtensions
         Apply(options.AuthorizeWrite, routes.MapPut("/api/reports/definitions/{key}",
             async (string key, ReportDefinition def, bool? publish, HttpContext ctx, CancellationToken ct) =>
             {
+                // Se valida contra el catálogo del host antes de guardar: una definición que pide un campo que
+                // no existe se rechaza con 400 aquí y no llega al almacén.
+                if (options.Catalog is not null)
+                {
+                    var errores = def.Validate(options.Catalog);
+                    if (errores.Count > 0) return Results.BadRequest(new { errors = errores });
+                }
                 var actor = ctx.User.Identity?.Name ?? "desconocido";
                 var (summary, errors) = await Store(ctx).SaveAsync(key, def, publish == true, actor, ct);
                 return errors.Count > 0 ? Results.BadRequest(new { errors }) : Results.Ok(summary);

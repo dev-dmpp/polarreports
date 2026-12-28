@@ -23,8 +23,11 @@ public sealed class ReportEndpointOptions
     /// <summary>Devuelve un 403 si el usuario no puede leer la fuente del informe; null si puede.</summary>
     public Func<HttpContext, string, CancellationToken, Task<IResult?>>? SourceDenied { get; set; }
 
-    /// <summary>Las fuentes que el constructor expone en `/api/reports/catalog`. Si null, las tres de ejemplo.</summary>
+    /// <summary>Las fuentes que el constructor expone en `/api/reports/catalog`. Si null, vacío.</summary>
     public IReadOnlyList<ReportSource>? Catalog { get; set; }
+
+    /// <summary>Los orígenes de lista que expone el constructor (por ejemplo tipos documentales del host).</summary>
+    public IReadOnlyList<ReportOptionSource>? OptionSources { get; set; }
 
     /// <summary>El nombre de la institución para el membrete del PDF, resuelto del host.</summary>
     public Func<HttpContext, CancellationToken, Task<string?>>? InstitutionAsync { get; set; }

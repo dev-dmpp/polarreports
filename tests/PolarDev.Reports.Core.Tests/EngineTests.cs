@@ -113,7 +113,8 @@ public sealed class EngineTests
     public async Task Unknown_source_reports_a_clear_error()
     {
         // El catálogo existe pero el host no registró ninguna fuente: el error es de ejecución, no de validación.
-        var runnerSinFuente = new ReportRunner([], [ReportCatalog.Source("documents")!]);
+        var runnerSinFuente = new ReportRunner([], [new ReportSource("documents", "Documentos",
+            [new ReportField("documentType", "Tipo", ReportFieldKind.Text)])]);
         var (result, errors) = await runnerSinFuente.RunAsync(Definition(), CancellationToken.None);
 
         Assert.Null(result);

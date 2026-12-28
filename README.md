@@ -29,11 +29,11 @@ La persistencia **no** es un paquete: el host implementa `IReportStore` contra s
 
 ## Estado
 
-**Fase 6**: sample de consola (`samples/PolarReports.Sample`) y guía de integración (`docs/integracion.md`); XLSX con ClosedXML 0.105.1; XML queda para después. PDFsharp se usa **6.2.4, licencia MIT**, solo en el paquete `Export`.
+**Versión actual 0.2.0**: catálogo de fuentes enteramente del host, sample de consola y guía de integración; XLSX con ClosedXML 0.105.1; XML diferido. PDFsharp se usa **6.2.4, licencia MIT**, solo en el paquete `Export`.
 
 ## Publicación
 
-Publicados en nuget.org como `PolarDev.Reports` (principal, 0.1.1), `.Core`, `.Engine`, `.Export` y `.AspNetCore` (0.1.0) mediante Trusted Publishing. Reintentar/actualizar: `v*` tag o `workflow_dispatch` en `.github/workflows/publish.yml`; pasos en [`docs/publicacion.md`](docs/publicacion.md).
+Publicados en nuget.org como `PolarDev.Reports` (principal), `.Core`, `.Engine`, `.Export` y `.AspNetCore` **0.2.0** mediante Trusted Publishing. Reintentar/actualizar: `v*` tag o `workflow_dispatch` en `.github/workflows/publish.yml`; pasos en [`docs/publicacion.md`](docs/publicacion.md).
 
 ## Comandos
 

@@ -4,7 +4,7 @@ Verificado en los `.nupkg` reales (2026-12-27), no en el README de cada proyecto
 
 | Paquete | Versión | Licencia | Nota |
 |---|---|---|---|
-| PolarReports (los paquetes) | 0.1.0 / `PolarDev.Reports` 0.1.1 | **AGPL-3.0-only** | decisión propia; `LICENSE` en la raíz y `PackageLicenseExpression` en `Directory.Build.props` |
+| PolarReports (los cinco paquetes) | 0.2.0 | **AGPL-3.0-only** | decisión propia; `LICENSE` en la raíz y `PackageLicenseExpression` en `Directory.Build.props` |
 | **PDFsharp** | **6.2.4** | **MIT** | fijado a 6.2.4; desde 6.5.0 pasó a AGPL-3.0-only |
 | **ClosedXML** | 0.105.1 | **MIT** | XLSX |
 | System.Security.Cryptography.Pkcs | 10.0.13 | MIT | fijado por encima del 8.0.1 que pide PDFsharp (aviso NU1903) |

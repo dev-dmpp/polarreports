@@ -4,6 +4,16 @@ namespace PolarDev.Reports.Core.Tests;
 
 public sealed class DefinitionTests
 {
+    private static readonly ReportSource[] TestCatalog =
+    [
+        new("documents", "Documentos",
+        [
+            new("documentType", "Tipo", ReportFieldKind.Text),
+            new("createdAt", "Fecha", ReportFieldKind.Date),
+            new("status", "Estado", ReportFieldKind.Text),
+        ]),
+    ];
+
     private static ReportDefinition Definition(
         IReadOnlyList<ReportParameter>? parameters = null,
         IReadOnlyList<ReportFilterSpec>? filters = null,
@@ -19,7 +29,7 @@ public sealed class DefinitionTests
     public void Undeclared_hole_is_rejected()
     {
         var definition = Definition(filters: [new ReportFilterSpec("documentType", "eq", "{{tipo}}")]);
-        Assert.Contains(definition.Validate(), e => e.Contains("{{tipo}}"));
+        Assert.Contains(definition.Validate(TestCatalog), e => e.Contains("{{tipo}}"));
     }
 
     [Fact]
@@ -28,7 +38,7 @@ public sealed class DefinitionTests
         var definition = Definition(
             parameters: [new ReportParameter("desde", "Desde", "date", "2026-01-01")],
             filters: [new ReportFilterSpec("createdAt", "between", "{{desde}},{{hoy}}")]);
-        Assert.Empty(definition.Validate());
+        Assert.Empty(definition.Validate(TestCatalog));
     }
 
     [Fact]
@@ -40,7 +50,7 @@ public sealed class DefinitionTests
                 [new ReportAggregateSpec("count", null, "total")], ["documentType"], [], [new ReportOrderSpec("doble", false)], 100,
                 [new ReportExpression("doble", "multiply", ReportOperand.Column("total"), ReportOperand.Constant(2))]),
         };
-        Assert.Empty(definition.Validate());
+        Assert.Empty(definition.Validate(TestCatalog));
     }
 
     [Fact]
@@ -49,7 +59,7 @@ public sealed class DefinitionTests
         var definition = Definition(
             parameters: [new ReportParameter("desde", "Desde", "date", null, Required: true)],
             schedule: new ReportScheduleSpec("daily", 6));
-        Assert.Contains(definition.Validate(), e => e.Contains("valor por defecto"));
+        Assert.Contains(definition.Validate(TestCatalog), e => e.Contains("valor por defecto"));
     }
 
     [Fact]
@@ -92,13 +102,20 @@ public sealed class DefinitionTests
     }
 
     [Fact]
-    public void Catalog_declares_sources_and_fields_without_storage_internals()
+    public void Catalog_helpers_resolve_only_host_sources()
     {
-        var docs = ReportCatalog.Source("documents");
-        Assert.NotNull(docs);
-        Assert.Contains(docs!.Fields, f => f.Key == "documentType");
-        Assert.DoesNotContain(docs.Fields, f => f.Key.Contains("sha", StringComparison.OrdinalIgnoreCase));
-        Assert.NotNull(ReportCatalog.Source("audit"));
-        Assert.NotNull(ReportCatalog.Source("archive"));
+        var sources = new[]
+        {
+            new ReportSource("ventas", "Ventas",
+                [new ReportField("sucursal", "Sucursal", ReportFieldKind.Text),
+                 new ReportField("total", "Total", ReportFieldKind.Number)]),
+        };
+        Assert.Equal("ventas", ReportCatalog.FindSource(sources, "VENTAS")!.Key);
+        Assert.NotNull(ReportCatalog.FindField(sources, "ventas", "total"));
+        Assert.Null(ReportCatalog.FindField(sources, "ventas", "secret"));
+        Assert.True(ReportCatalog.AllowsIn(sources, "ventas", "total", ReportAggregate.Sum));
+        Assert.False(ReportCatalog.AllowsIn(sources, "ventas", "sucursal", ReportAggregate.Sum));
+        var json = System.Text.Json.JsonSerializer.Serialize(ReportCatalog.ForClient(sources));
+        Assert.Contains("ventas", json);
     }
 }

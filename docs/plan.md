@@ -27,4 +27,4 @@ Resumen de decisiones cerradas (2026-12-27):
 | 4 | `AspNetCore` + migración del gestor — **hecho** | suite del gestor en 86/0 |
 | 5 | XLSX (ClosedXML 0.105.1, licencia verificada) — **hecho**; XML queda fuera por ahora (decisión del 2026-12-27) | XLSX con valores, formato y color; abierto y verificado con ClosedXML en prueba |
 | 6 | sample sin base de datos y documentación — **hecho** | `dotnet run` genera csv/pdf/xlsx/html/json; catálogo de fuentes del host |
-| 7 | `dotnet pack`, tag, feed — **hecho** (Trusted Publishing a nuget.org) | 5 paquetes publicados, incluido el paquete principal `PolarDev.Reports` 0.1.1 |
+| 7 | `dotnet pack`, tag, feed — **hecho** (Trusted Publishing a nuget.org) | 5 paquetes alineados en 0.2.0, incluido el paquete principal `PolarDev.Reports` 0.2.0; catálogo por defecto del gestor movido fuera de Core |

@@ -9,9 +9,6 @@
     <!-- Es el paquete principal: no aporta DLL propia, solo las dependencias y el marcador de framework. -->
     <IncludeBuildOutput>false</IncludeBuildOutput>
     <NoWarn>$(NoWarn);NU5128</NoWarn>
-    <!-- 0.1.1: corrige la descripción y agrega el marcador de framework para que NuGet no avise
-         «no supported framework assets». -->
-    <Version>0.1.1</Version>
   </PropertyGroup>
 
   <ItemGroup>

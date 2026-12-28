@@ -499,7 +499,7 @@ public sealed record ReportDefinition(
         var groupBy = Query.GroupBy ?? [];
         var filter = Query.Filter ?? [];
         var orderBy = Query.OrderBy ?? [];
-        var sources = catalog ?? ReportCatalog.Sources;
+        var sources = catalog ?? [];
         var source = ReportCatalog.FindSource(sources, Query.Source);
         if (source is null)
         {
