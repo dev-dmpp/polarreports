@@ -10,5 +10,7 @@
     <PackageLicenseExpression>AGPL-3.0-only</PackageLicenseExpression>
     <Authors>WOHTS</Authors>
     <RepositoryType>git</RepositoryType>
+    <RepositoryUrl>https://github.com/dev-dmpp/polarreports</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/dev-dmpp/polarreports</PackageProjectUrl>
   </PropertyGroup>
 </Project>
