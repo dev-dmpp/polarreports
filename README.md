@@ -32,8 +32,7 @@ La persistencia **no** es un paquete: el host implementa `IReportStore` contra s
 
 ## Publicación
 
-Los paquetes todavía **no** están publicados en nuget.org. Pasos y API key en
-[`docs/publicacion.md`](docs/publicacion.md).
+Publicados en nuget.org como `PolarDev.Reports.Core`, `.Engine`, `.Export` y `.AspNetCore` (0.1.0) mediante Trusted Publishing. Reintentar/actualizar: `v*` tag o `workflow_dispatch` en `.github/workflows/publish.yml`; pasos en [`docs/publicacion.md`](docs/publicacion.md).
 
 ## Comandos
 

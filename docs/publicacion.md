@@ -1,7 +1,6 @@
 # Publicar PolarReports en nuget.org
 
-Los cuatro `PackageId` fueron verificados libres en nuget.org: `PolarDev.Reports.Core`, `.Engine`, `.Export` y
-`.AspNetCore`. La versión actual es `0.1.0`.
+Los cuatro `PackageId` fueron verificados libres en nuget.org y publicados por Trusted Publishing (tag `v0.1.0`, workflow run 52229594982): `PolarDev.Reports.Core`, `.Engine`, `.Export` y `.AspNetCore`. La versión actual es `0.1.0`. El índice de búsqueda de nuget.org puede tardar minutos en reflejarlos.
 
 ## Camino recomendado: Trusted Publishing (GitHub Actions)
 
