@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>PolarDev.Reports.Export</RootNamespace>
+    <PackageId>PolarDev.Reports.Export</PackageId>
+    <Description>PolarReports: renderizadores de salida (CSV, PDF, HTML, JSON). Un renderizador por formato.</Description>
+    <PackageTags>reports;reporting;reports-generator;pdf;csv;html;json</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PolarDev.Reports.Core\PolarDev.Reports.Core.csproj" />
+    <!-- Fijado a 6.2.4: MIT. Desde 6.5.0 PDFsharp pasó a AGPL-3.0-only. -->
+    <PackageReference Include="PDFsharp" Version="6.2.4" />
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>

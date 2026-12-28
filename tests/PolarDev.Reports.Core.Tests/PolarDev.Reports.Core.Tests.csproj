@@ -18,6 +18,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\PolarDev.Reports.Core\PolarDev.Reports.Core.csproj" />
     <ProjectReference Include="..\..\src\PolarDev.Reports.Engine\PolarDev.Reports.Engine.csproj" />
+    <ProjectReference Include="..\..\src\PolarDev.Reports.Export\PolarDev.Reports.Export.csproj" />
   </ItemGroup>
 
 </Project>

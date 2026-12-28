@@ -23,7 +23,7 @@ Resumen de decisiones cerradas (2026-12-27):
 | 0 | estructura, build, test trivial | `dotnet build` y `dotnet test` verdes |
 | 1 | mover `ReportDefinition` y `ReportCatalog` a Core — **hecho** | los 120 tests unitarios del gestor pasan sin cambios |
 | 2 | `Engine` + `IReportSource` — **hecho** | `test-report-builder` 92 y `test-reports` 29 verdes |
-| 3 | `Export`: CSV/PDF/HTML/JSON, PDF idéntico al gestor | PDF y CSV equivalentes |
+| 3 | `Export`: CSV/PDF/HTML/JSON, PDFsharp 6.2.4, separado de `IResult` — **hecho** | PDF y CSV equivalents al gestor; HTML/JSON probados |
 | 4 | `AspNetCore` + migración del gestor | suite del gestor en 86/0 |
 | 5 | XLSX (ClosedXML, verificar licencia de la versión) y XML | XLSX con color en LibreOffice |
 | 6 | sample sin base de datos y documentación | `dotnet run` genera un PDF |
