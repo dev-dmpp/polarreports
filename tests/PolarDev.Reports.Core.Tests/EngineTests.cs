@@ -8,7 +8,7 @@ public sealed class EngineTests
     private sealed class FakeSource(string key, IReadOnlyList<Dictionary<string, object?>> rows, Action<ReportDefinition>? seen = null)
         : IReportSource
     {
-        public string Key { get; } = key;
+        public ReportSource Source { get; } = new(key, key, [new ReportField("documentType", "Tipo", ReportFieldKind.Text)]);
         public ReportDefinition? Last { get; private set; }
         public Task<IReadOnlyList<Dictionary<string, object?>>> QueryAsync(ReportDefinition definition, CancellationToken ct)
         {
@@ -112,9 +112,8 @@ public sealed class EngineTests
     [Fact]
     public async Task Unknown_source_reports_a_clear_error()
     {
-        // `Definition` valida contra el catálogo fijo del gestor; el registro vacío simula que el host no
-        // registró la fuente.
-        var runnerSinFuente = new ReportRunner([]);
+        // El catálogo existe pero el host no registró ninguna fuente: el error es de ejecución, no de validación.
+        var runnerSinFuente = new ReportRunner([], [ReportCatalog.Source("documents")!]);
         var (result, errors) = await runnerSinFuente.RunAsync(Definition(), CancellationToken.None);
 
         Assert.Null(result);

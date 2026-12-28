@@ -108,12 +108,16 @@ public static class ReportCatalog
         new("archive", "Archivo físico", ArchiveFields),
     ];
 
-    public static ReportSource? Source(string key) =>
-        Sources.FirstOrDefault(x => x.Key.Equals(key, StringComparison.OrdinalIgnoreCase));
+    public static ReportSource? Source(string key) => FindSource(Sources, key);
 
-    public static ReportField? Field(string sourceKey, string fieldKey)
+    public static ReportSource? FindSource(IEnumerable<ReportSource> sources, string key) =>
+        sources.FirstOrDefault(x => x.Key.Equals(key, StringComparison.OrdinalIgnoreCase));
+
+    public static ReportField? Field(string sourceKey, string fieldKey) => FindField(Sources, sourceKey, fieldKey);
+
+    public static ReportField? FindField(IEnumerable<ReportSource> sources, string sourceKey, string fieldKey)
     {
-        var source = Source(sourceKey);
+        var source = FindSource(sources, sourceKey);
         if (source is null) return null;
         // Un campo `metadata:clave` no está en la lista fija: se valida contra el esquema en tiempo de
         // ejecución (`ReportRunner`). Aquí solo se acepta la forma.
@@ -124,9 +128,12 @@ public static class ReportCatalog
     /// <summary>
     /// Si el campo admite este agregado. Es la validación que impide «sumar el título».
     /// </summary>
-    public static bool Allows(string sourceKey, string fieldKey, ReportAggregate fn)
+    public static bool Allows(string sourceKey, string fieldKey, ReportAggregate fn) =>
+        AllowsIn(Sources, sourceKey, fieldKey, fn);
+
+    public static bool AllowsIn(IEnumerable<ReportSource> sources, string sourceKey, string fieldKey, ReportAggregate fn)
     {
-        var field = Field(sourceKey, fieldKey);
+        var field = FindField(sources, sourceKey, fieldKey);
         if (field is null) return false;
         return fn switch
         {
@@ -155,7 +162,7 @@ public static class ReportCatalog
     public static IReadOnlyList<string> StatusOptions => ["Vigente", "Anulado", "Destruido", "Retenido legalmente"];
 
     /// <summary>Catálogo en la forma que consume la pantalla: sin exponer la estructura interna.</summary>
-    public static object ForClient() => Sources.Select(s => new
+    public static object ForClient(IEnumerable<ReportSource>? sources = null) => (sources ?? Sources).Select(s => new
     {
         key = s.Key,
         label = s.Label,

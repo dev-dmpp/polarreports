@@ -491,7 +491,7 @@ public sealed record ReportDefinition(
     /// SIEMPRE: al guardar y al ejecutar. Una definición guardada puede quedar inválida si el catálogo cambia,
     /// y en ese caso se dice cuál es el problema en vez de ejecutar algo distinto de lo que la persona cree.
     /// </summary>
-    public IReadOnlyList<string> Validate()
+    public IReadOnlyList<string> Validate(IEnumerable<ReportSource>? catalog = null)
     {
         var errores = new List<string>();
         if (Query is null) { errores.Add("La definición no tiene consulta."); return errores; }
@@ -499,7 +499,8 @@ public sealed record ReportDefinition(
         var groupBy = Query.GroupBy ?? [];
         var filter = Query.Filter ?? [];
         var orderBy = Query.OrderBy ?? [];
-        var source = ReportCatalog.Source(Query.Source);
+        var sources = catalog ?? ReportCatalog.Sources;
+        var source = ReportCatalog.FindSource(sources, Query.Source);
         if (source is null)
         {
             errores.Add($"La fuente «{Query.Source}» no existe.");
@@ -522,7 +523,7 @@ public sealed record ReportDefinition(
             {
                 if (string.IsNullOrWhiteSpace(a.Field))
                 { errores.Add($"El agregado {a.Fn} necesita un campo."); continue; }
-                if (!ReportCatalog.Allows(Query.Source, a.Field!, fn))
+                if (!ReportCatalog.AllowsIn(sources, Query.Source, a.Field!, fn))
                     errores.Add($"El campo «{a.Field}» no admite {a.Fn}.");
             }
             if (!salidas.Add(a.As))
@@ -534,7 +535,7 @@ public sealed record ReportDefinition(
             if (g is null) { errores.Add("Un campo de agrupación está vacío."); continue; }
             if (g.StartsWith("metadata:", StringComparison.OrdinalIgnoreCase))
             { errores.Add("Agrupar por metadatos no está soportado; filtre por metadatos o agrupe por un campo del catálogo."); continue; }
-            var campo = ReportCatalog.Field(Query.Source, g);
+            var campo = ReportCatalog.FindField(sources, Query.Source, g);
             if (campo is null)
             { errores.Add($"El campo de agrupación «{g}» no existe."); continue; }
             if (campo is { Groupable: false })
@@ -547,7 +548,7 @@ public sealed record ReportDefinition(
         {
             if (f is null) { errores.Add("Un filtro está vacío."); continue; }
             var esMetadata = f.Field.StartsWith("metadata:", StringComparison.OrdinalIgnoreCase);
-            var campo = ReportCatalog.Field(Query.Source, f.Field);
+            var campo = ReportCatalog.FindField(sources, Query.Source, f.Field);
             if (campo is null && !esMetadata)
             { errores.Add($"El campo de filtro «{f.Field}» no existe."); continue; }
             if (campo is { Filterable: false })
@@ -617,15 +618,6 @@ public sealed record ReportDefinition(
             }
         }
 
-        foreach (var o in orderBy)
-            if (o is null || !salidas.Contains(o.Field ?? ""))
-                errores.Add($"No se puede ordenar por «{o?.Field}»: no es una columna del informe.");
-
-        if (Query.Limit is < 1 or > 5000)
-            errores.Add("El límite debe estar entre 1 y 5000 filas.");
-
-        errores.AddRange(ValidateParameters());
-
         // Columnas calculadas. Se validan en ORDEN: una expresión solo puede usar columnas que ya existen
         // (agregados, agrupaciones o expresiones anteriores). Eso hace imposible un ciclo sin necesidad de
         // detectarlo: no hay forma de referirse a una columna posterior.
@@ -656,6 +648,17 @@ public sealed record ReportDefinition(
                 errores.Add($"La columna «{e.As}» tiene un formato «{e.Format}» que no existe.");
             disponibles.Add(e.As);
         }
+
+        // El orden se valida DESPUÉS de las columnas calculadas: ordenar por «saldo» es válido si «saldo» es una
+        // de ellas. Antes se validaba antes y rechazaba un informe correcto.
+        foreach (var o in orderBy)
+            if (o is null || !salidas.Contains(o.Field ?? ""))
+                errores.Add($"No se puede ordenar por «{o?.Field}»: no es una columna del informe.");
+
+        if (Query.Limit is < 1 or > 5000)
+            errores.Add("El límite debe estar entre 1 y 5000 filas.");
+
+        errores.AddRange(ValidateParameters());
 
         // La vista tiene que referirse a columnas que existen, o el informe se vería vacío sin decir por qué.
         if (View is null)

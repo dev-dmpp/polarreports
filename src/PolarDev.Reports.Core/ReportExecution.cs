@@ -9,8 +9,12 @@ public sealed record ReportResult(IReadOnlyList<string> Columns, IReadOnlyList<D
 /// </summary>
 public interface IReportSource
 {
-    /// La clave con la que la definición nombra esta fuente ("documents", "audit", "archive", o la del host).
-    string Key { get; }
+    /// La fuente declarada por el host: clave, etiqueta y campos de la lista blanca. El motor valida la
+    /// definición contra estas fuentes, así que un host puede tener las suyas sin tocar el paquete.
+    ReportSource Source { get; }
+
+    /// La clave con la que la definición nombra esta fuente (atajo de `Source.Key`).
+    string Key => Source.Key;
 
     /// Ejecuta la consulta ya validada con filtros resueltos y devuelve las filas agrupadas, sin ordenar, sin
     /// limitar y sin columnas calculadas: esas tres cosas las hace el motor.

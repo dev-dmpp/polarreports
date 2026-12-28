@@ -32,6 +32,18 @@ public sealed class DefinitionTests
     }
 
     [Fact]
+    public void Order_by_a_computed_column_is_accepted()
+    {
+        var definition = Definition() with
+        {
+            Query = new ReportQuerySpec("documents",
+                [new ReportAggregateSpec("count", null, "total")], ["documentType"], [], [new ReportOrderSpec("doble", false)], 100,
+                [new ReportExpression("doble", "multiply", ReportOperand.Column("total"), ReportOperand.Constant(2))]),
+        };
+        Assert.Empty(definition.Validate());
+    }
+
+    [Fact]
     public void Scheduled_report_needs_default_for_required_parameter()
     {
         var definition = Definition(

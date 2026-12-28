@@ -15,12 +15,17 @@ public sealed class ReportRunner
 {
     private static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
     private readonly IReadOnlyDictionary<string, IReportSource> _sources;
+    private readonly IReadOnlyList<ReportSource> _catalog;
 
-    public ReportRunner(IEnumerable<IReportSource> sources)
+    public ReportRunner(IEnumerable<IReportSource> sources, IEnumerable<ReportSource>? catalog = null)
     {
-        _sources = sources
+        var lista = sources.ToList();
+        _sources = lista
             .GroupBy(s => s.Key, StringComparer.OrdinalIgnoreCase)
             .ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
+        // El catálogo es el de las fuentes registradas, salvo que el host pase uno explícito (útil para
+        // validar definiciones sin registrar el ejecutor). No hay catálogo global en el paquete.
+        _catalog = catalog?.ToList() ?? lista.Select(s => s.Source).ToList();
     }
 
     /// <summary>
@@ -33,7 +38,7 @@ public sealed class ReportRunner
     public async Task<(ReportResult? Result, IReadOnlyList<string> Errors)> RunAsync(
         ReportDefinition definition, CancellationToken ct, ReportRunContext? context = null)
     {
-        var errores = definition.Validate().ToList();
+        var errores = definition.Validate(_catalog).ToList();
         if (errores.Count > 0) return (null, errores);
 
         // Los huecos se resuelven UNA vez, acá: el resto del ejecutor trabaja con valores literales y no tiene

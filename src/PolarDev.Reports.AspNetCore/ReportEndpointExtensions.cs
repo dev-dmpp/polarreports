@@ -29,7 +29,7 @@ public static class ReportEndpointExtensions
         ReportRunner Runner(HttpContext ctx) => ctx.RequestServices.GetRequiredService<ReportRunner>();
 
         Apply(options.AuthorizeRead, routes.MapGet("/api/reports/catalog",
-            () => Results.Ok(ReportCatalog.ForClient())));
+            () => Results.Ok(ReportCatalog.ForClient(options.Catalog))));
         Apply(options.AuthorizeRead, routes.MapGet("/api/reports/variables",
             () => Results.Ok(ReportVariables.All.Select(v => new
             {
