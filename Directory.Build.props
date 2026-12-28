@@ -1,0 +1,14 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <Version>0.1.0</Version>
+    <!-- AGPL-3.0: la librería es abierta y el host que la use en un servicio por red hereda la obligación de
+         ofrecer el código. Decisión tomada antes de publicar, no después. -->
+    <PackageLicenseExpression>AGPL-3.0-only</PackageLicenseExpression>
+    <Authors>WOHTS</Authors>
+    <RepositoryType>git</RepositoryType>
+  </PropertyGroup>
+</Project>

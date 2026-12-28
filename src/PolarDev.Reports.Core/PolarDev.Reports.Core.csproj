@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>PolarDev.Reports</RootNamespace>
+
+    <!-- Dominio de reportería: definición, catálogo, validación y contratos. Sin EF, sin ASP.NET y sin
+         renderizadores: se puede embeber en cualquier app .NET. -->
+    <PackageId>PolarDev.Reports.Core</PackageId>
+    <Description>PolarReports: dominio de reportería embebible para .NET (definición, catálogo, validación y contratos). Sin EF ni ASP.NET.</Description>
+    <PackageTags>reports;reporting;reports-generator;net</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>

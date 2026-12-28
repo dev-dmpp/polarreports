@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PolarDev.Reports.Core/PolarDev.Reports.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PolarDev.Reports.Core.Tests/PolarDev.Reports.Core.Tests.csproj" />
+  </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/PolarReports.Sample/PolarReports.Sample.csproj" />
+  </Folder>
+</Solution>
