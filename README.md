@@ -28,7 +28,7 @@ La persistencia **no** es un paquete: el host implementa `IReportStore` contra s
 
 ## Estado
 
-**Fase 1**: `ReportDefinition` y `ReportCatalog` ya viven en `PolarDev.Reports.Core` (ver `docs/plan.md`). PDFsharp se usa **6.2.4, licencia MIT**, solo en el paquete `Export`.
+**Fase 2**: `PolarDev.Reports.Core` (definición y catálogo) y `PolarDev.Reports.Engine` (ejecutor con `IReportSource`) ya viven en el repo (ver `docs/plan.md`). PDFsharp se usa **6.2.4, licencia MIT**, solo en el paquete `Export`.
 
 ## Comandos
 

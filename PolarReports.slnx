@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/PolarDev.Reports.Core/PolarDev.Reports.Core.csproj" />
+    <Project Path="src/PolarDev.Reports.Engine/PolarDev.Reports.Engine.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/PolarDev.Reports.Core.Tests/PolarDev.Reports.Core.Tests.csproj" />

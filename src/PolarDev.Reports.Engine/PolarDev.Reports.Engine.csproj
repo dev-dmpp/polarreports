@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>PolarDev.Reports.Engine</RootNamespace>
+    <PackageId>PolarDev.Reports.Engine</PackageId>
+    <Description>PolarReports: ejecución de informes (validación, parámetros, orden, tope, columnas calculadas y resultado).</Description>
+    <PackageTags>reports;reporting;reports-generator;net</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PolarDev.Reports.Core\PolarDev.Reports.Core.csproj" />
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>
