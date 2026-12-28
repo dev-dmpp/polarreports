@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>PolarDev.Reports.AspNetCore</RootNamespace>
+    <PackageId>PolarDev.Reports.AspNetCore</PackageId>
+    <Description>PolarReports para ASP.NET Core: endpoints de definiciones, catálogo, ejecución, vista previa y exportación.</Description>
+    <PackageTags>reports;reporting;aspnetcore;endpoints;net</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="..\PolarDev.Reports.Core\PolarDev.Reports.Core.csproj" />
+    <ProjectReference Include="..\PolarDev.Reports.Engine\PolarDev.Reports.Engine.csproj" />
+    <ProjectReference Include="..\PolarDev.Reports.Export\PolarDev.Reports.Export.csproj" />
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>

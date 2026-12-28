@@ -28,7 +28,7 @@ La persistencia **no** es un paquete: el host implementa `IReportStore` contra s
 
 ## Estado
 
-**Fase 3**: `PolarDev.Reports.Core`, `PolarDev.Reports.Engine` y `PolarDev.Reports.Export` (CSV, PDF, HTML, JSON) ya viven en el repo (ver `docs/plan.md`). PDFsharp se usa **6.2.4, licencia MIT**, solo en el paquete `Export`.
+**Fase 4**: los cuatro paquetes (`Core`, `Engine`, `Export`, `AspNetCore`) ya viven en el repo; el gestor consume los endpoints genéricos desde `PolarDev.Reports.AspNetCore` (ver `docs/plan.md`). PDFsharp se usa **6.2.4, licencia MIT**, solo en el paquete `Export`.
 
 ## Comandos
 
