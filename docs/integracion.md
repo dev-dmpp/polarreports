@@ -3,8 +3,8 @@
 ## 1. Referenciar los paquetes
 
 ```xml
-<!-- Consola, worker o biblioteca: un solo paquete paraguas -->
-<PackageReference Include="PolarDev.Reports" Version="0.1.0" />
+<!-- Consola, worker o biblioteca: un solo paquete principal -->
+<PackageReference Include="PolarDev.Reports" Version="0.1.1" />
 
 <!-- O en una app ASP.NET Core: trae Core + Engine + Export + endpoints -->
 <PackageReference Include="PolarDev.Reports.AspNetCore" Version="0.1.0" />

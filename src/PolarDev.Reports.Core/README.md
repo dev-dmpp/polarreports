@@ -8,5 +8,4 @@ Sin EF Core, sin ASP.NET y sin renderizadores: se puede embeber en cualquier app
 **Licencia:** AGPL-3.0-only. Un servicio que use esta librería por red debe ofrecer su código a los usuarios.
 Ver `LICENSE` en la raíz del repositorio.
 
-Fase actual del proyecto: **1** (el dominio de definición y catálogo ya está aquí). El plan está en
-`docs/plan.md`.
+Pieza base de **PolarReports**: dominio de definición, catálogo, validación y contratos. Para instalar el motor completo en consola o worker usá `PolarDev.Reports`; en ASP.NET Core, `PolarDev.Reports.AspNetCore`.

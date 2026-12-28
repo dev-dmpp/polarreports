@@ -3,12 +3,15 @@
   <PropertyGroup>
     <RootNamespace>PolarDev.Reports</RootNamespace>
     <PackageId>PolarDev.Reports</PackageId>
-    <Description>PolarReports: paquete paraguas para usar el motor de reportería en consola, worker o biblioteca .NET. Incluye Core, Engine y Export; no incluye ASP.NET Core.</Description>
+    <Description>PolarReports: paquete principal para usar el motor de reportería en consola, worker o biblioteca .NET. Incluye Core, Engine y Export; no incluye ASP.NET Core.</Description>
     <PackageTags>reports;reporting;reports-generator;net</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <!-- Es un paquete paraguas: no aporta DLL propia, solo las dependencias. -->
+    <!-- Es el paquete principal: no aporta DLL propia, solo las dependencias y el marcador de framework. -->
     <IncludeBuildOutput>false</IncludeBuildOutput>
     <NoWarn>$(NoWarn);NU5128</NoWarn>
+    <!-- 0.1.1: corrige la descripción y agrega el marcador de framework para que NuGet no avise
+         «no supported framework assets». -->
+    <Version>0.1.1</Version>
   </PropertyGroup>
 
   <ItemGroup>
@@ -16,6 +19,7 @@
     <ProjectReference Include="..\PolarDev.Reports.Engine\PolarDev.Reports.Engine.csproj" />
     <ProjectReference Include="..\PolarDev.Reports.Export\PolarDev.Reports.Export.csproj" />
     <None Include="README.md" Pack="true" PackagePath="\" />
+    <None Include="lib\net10.0\_._" Pack="true" PackagePath="lib\net10.0\" />
   </ItemGroup>
 
 </Project>

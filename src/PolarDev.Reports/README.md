@@ -1,6 +1,6 @@
 # PolarDev.Reports
 
-Paquete paraguas de **PolarReports** para consola, worker o biblioteca .NET: trae `Core`, `Engine` y `Export`
+Paquete principal de **PolarReports** para consola, worker o biblioteca .NET: trae `Core`, `Engine` y `Export`
 (CSV, PDF, XLSX, HTML y JSON) y no incluye ASP.NET Core.
 
 - Para una app **ASP.NET Core**, usar `PolarDev.Reports.AspNetCore` (trae estos tres + los endpoints).

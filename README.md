@@ -19,7 +19,7 @@ usuarios (sección 13 de la licencia). Ver `LICENSE`.
 
 | Paquete | Qué trae | Depende de |
 |---|---|---|
-| `PolarDev.Reports` | paraguas para consola/worker: Core + Engine + Export | Core, Engine, Export |
+| `PolarDev.Reports` | paquete principal para consola/worker: Core + Engine + Export | Core, Engine, Export |
 | `PolarDev.Reports.Core` | definición, catálogo, validación, expresiones, contratos | nada |
 | `PolarDev.Reports.Engine` | ejecución: definición → resultado | Core |
 | `PolarDev.Reports.Export` | CSV, PDF, HTML, XLSX, JSON, XML | Core |
@@ -33,7 +33,7 @@ La persistencia **no** es un paquete: el host implementa `IReportStore` contra s
 
 ## Publicación
 
-Publicados en nuget.org como `PolarDev.Reports` (paraguas), `.Core`, `.Engine`, `.Export` y `.AspNetCore` (0.1.0) mediante Trusted Publishing. Reintentar/actualizar: `v*` tag o `workflow_dispatch` en `.github/workflows/publish.yml`; pasos en [`docs/publicacion.md`](docs/publicacion.md).
+Publicados en nuget.org como `PolarDev.Reports` (principal, 0.1.1), `.Core`, `.Engine`, `.Export` y `.AspNetCore` (0.1.0) mediante Trusted Publishing. Reintentar/actualizar: `v*` tag o `workflow_dispatch` en `.github/workflows/publish.yml`; pasos en [`docs/publicacion.md`](docs/publicacion.md).
 
 ## Comandos
 
